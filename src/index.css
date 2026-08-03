@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 40 16% 97%;
+  --foreground: 240 8% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 8% 12%;
+  --muted: 40 12% 94%;
+  --muted-foreground: 240 4% 42%;
+  --accent: 40 14% 92%;
+  --accent-foreground: 240 8% 12%;
+  --primary: 240 6% 18%;
+  --primary-foreground: 0 0% 98%;
+  --border: 40 10% 88%;
+  --input: 40 10% 88%;
+  --ring: 240 6% 18%;
+  --radius: 14px;
+  --destructive: 0 65% 55%;
+  --destructive-foreground: 0 0% 98%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 8% 12%;
+}
+
+@layer base {
+  * {
+    @apply border-[hsl(var(--border))];
+  }
+  html, body {
+    @apply m-0 h-full overflow-hidden bg-transparent;
+  }
+  body {
+    @apply text-[hsl(var(--foreground))] antialiased;
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  #root {
+    @apply h-full overflow-hidden rounded-[24px] bg-[hsl(var(--background))];
+  }
+}
+
+@layer utilities {
+  .collapse-enter {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.25s ease-out, opacity 0.2s ease-out;
+  }
+  .collapse-enter-active {
+    max-height: 2000px;
+    opacity: 1;
+  }
+}
+
+@layer base {
+  .scrollbar-custom {
+    scrollbar-width: thin !important;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.25) transparent !important;
+  }
+  .scrollbar-custom::-webkit-scrollbar {
+    width: 2px !important;
+    height: 2px !important;
+  }
+  .scrollbar-custom::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.25) !important;
+    border-radius: 9999px !important;
+  }
+  .scrollbar-custom::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.40) !important;
+  }
+  .scrollbar-custom::-webkit-scrollbar-button {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  .scrollbar-custom::-webkit-scrollbar-corner {
+    background: transparent !important;
+  }
+
+  ::-webkit-scrollbar {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 2px !important;
+    height: 2px !important;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent !important;
+    border: none !important;
+  }
+  ::-webkit-scrollbar-track-piece {
+    background: transparent !important;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.25) !important;
+    border-radius: 9999px !important;
+    border: none !important;
+    min-height: 20px !important;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.40) !important;
+  }
+  ::-webkit-scrollbar-button {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
+  ::-webkit-scrollbar-button:start,
+  ::-webkit-scrollbar-button:end {
+    display: none !important;
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent !important;
+  }
+}
+
+.border-light {
+  border-color: hsl(var(--border) / 0.15) !important;
+}
